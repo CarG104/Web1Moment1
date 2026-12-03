@@ -1,7 +1,7 @@
 alert("Prestamo de herramientas");
 
 const  userCorrect = 'Carlos';
-const passCorrect = 1234; 
+const passCorrect = 1048765432; 
 const tries = 1;
 
 const inventary =[
@@ -20,8 +20,7 @@ let userName = prompt("Ingrese su nombre de usuario");
 let userPassword = Number(prompt("Ingrese su contraseña, SOLO NUMEROS"));
     if (userName === userCorrect && userPassword === passCorrect && tries<=3){
         alert('Bienvenido ' + userCorrect + ' , ingresando...');
-        mainProcess();
-        return;
+        return true;
     } else {
         alert('Contraseña incorrecta, por favor intente de nuevo. Max 3 intentos ' + (i+1) + "/3");
     }
@@ -33,6 +32,11 @@ const findTool = (action) => {
   return inventary.find(
     (product) => product.name.toLowerCase() === toolName?.trim().toLowerCase()
   );
+};
+const validarAccesoTaller = (acceso) => {
+  if (acceso) {
+    mainProcess(); ß
+  }
 };
 const mainProcess = () => {
    let menu;
@@ -78,4 +82,4 @@ const mainProcess = () => {
 } while (menu!==4);
 }
 
-login(userCorrect, passCorrect);
+validarAccesoTaller(login(userCorrect, passCorrect));
